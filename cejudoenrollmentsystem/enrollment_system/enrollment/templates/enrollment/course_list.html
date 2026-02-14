@@ -1,0 +1,10 @@
+{% extends 'enrollment/base.html' %}
+{% block content %}
+<div class="card"><h1>Courses</h1><a href="{% url 'create_course' %}" class="btn">Add New Course</a>
+<table><thead><tr><th>ID</th><th>Course Name</th><th>Teacher</th><th>Credits</th><th>Actions</th></tr></thead>
+<tbody>{% for course in courses %}<tr><td>{{ course.course_id }}</td><td>{{ course.course_name }}</td>
+<td>{{ course.teacher.teacher_name }}</td><td>{{ course.credits }}</td>
+<td><a href="{% url 'update_course' course.course_id %}" class="btn btn-secondary">Edit</a>
+<a href="{% url 'delete_course' course.course_id %}" class="btn btn-danger">Delete</a></td></tr>
+{% empty %}<tr><td colspan="5" class="empty-state">No courses found.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

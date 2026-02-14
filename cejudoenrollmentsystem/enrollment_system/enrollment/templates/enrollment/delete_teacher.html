@@ -1,0 +1,17 @@
+{% extends 'enrollment/base.html' %}
+{% block content %}
+<div class="card">
+    <h1>Delete Teacher</h1>
+    <div class="alert alert-warning">
+        <strong>Warning:</strong> Are you sure you want to delete teacher: <strong>{{ teacher.teacher_name }}</strong>?
+        <br><br>This will also delete all courses taught by this teacher!
+    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="actions">
+            <button type="submit" class="btn btn-danger">Yes, Delete Teacher</button>
+            <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

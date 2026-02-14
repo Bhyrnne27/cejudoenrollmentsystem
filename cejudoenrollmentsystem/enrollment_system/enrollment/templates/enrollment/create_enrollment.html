@@ -1,0 +1,13 @@
+{% extends 'enrollment/base.html' %}
+{% block content %}
+<div class="card"><h1>Enroll Student in Course</h1>
+<form method="POST">{% csrf_token %}
+<div class="form-group"><label>Student:</label><select name="student_id" required>
+<option value="">Select Student</option>{% for student in students %}<option value="{{ student.student_id }}">{{ student.student_name }}</option>{% endfor %}</select></div>
+<div class="form-group"><label>Course:</label><select name="course_id" required>
+<option value="">Select Course</option>{% for course in courses %}<option value="{{ course.course_id }}">{{ course.course_name }}</option>{% endfor %}</select></div>
+<div class="form-group"><label>Enrollment Date:</label><input type="date" name="enrollment_date" required></div>
+<div class="form-group"><label>Grade (optional):</label><input type="text" name="grade" maxlength="2"></div>
+<div class="actions"><button type="submit" class="btn">Enroll Student</button>
+<a href="{% url 'enrollment_list' %}" class="btn btn-secondary">Cancel</a></div>
+</form></div>{% endblock %}
